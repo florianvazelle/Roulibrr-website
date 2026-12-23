@@ -3,36 +3,44 @@
 {{- $gh := printf "https://github.com/%s" site.Params.repo -}}
 
 <header class="nav wrap">
-  <a class="brand" href="{{ relURL "" }}"><img src="{{ relURL "img/icon.svg" }}" alt="" width="32" height="32">Roulibrr</a>
+  <a class="brand" href="{{ .RelPermalink }}"><img src="{{ relURL "img/icon.svg" }}" alt="" width="32" height="32">Roulibrr</a>
   <nav aria-label="Main">
-    <a href="#features">Features</a>
-    <a href="#screenshots">Screenshots</a>
-    <a href="#download">Download</a>
+    <a href="#features">{{ T "nav_features" }}</a>
+    <a href="#screenshots">{{ T "nav_screenshots" }}</a>
+    <a href="#download">{{ T "download" }}</a>
     <a href="{{ $gh }}">GitHub</a>
+    <details class="lang">
+      <summary title="{{ T "language" }}"><span class="visually-hidden">{{ T "language" }}: </span>{{ .Language.Label }}</summary>
+      <ul>
+        {{- range .AllTranslations }}
+        <li><a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}" data-lang="{{ .Language.Lang }}"{{ if eq .Language.Lang $.Language.Lang }} aria-current="page"{{ end }}>{{ .Language.Label }}</a></li>
+        {{- end }}
+      </ul>
+    </details>
   </nav>
 </header>
 
 <main>
   <section class="hero wrap">
     <img class="hero-icon" src="{{ relURL "img/icon.svg" }}" alt="" width="96" height="96">
-    <h1>{{ site.Params.tagline }}</h1>
-    <p class="lead">{{ site.Params.description }}</p>
+    <h1>{{ T "tagline" }}</h1>
+    <p class="lead">{{ T "lead" }}</p>
     <div class="cta">
-      <a id="primary-download" class="btn btn-primary" href="#download">Download</a>
-      <a class="btn" href="{{ relURL "app/" }}">Play in your browser</a>
+      <a id="primary-download" class="btn btn-primary" href="#download">{{ T "download" }}</a>
+      <a class="btn" href="{{ relURL "app/" }}">{{ T "play_browser" }}</a>
     </div>
     <p class="meta">
-      {{- with $rel.tag }}Version {{ . }}{{ with $rel.date }} · {{ time.Format "January 2, 2006" . }}{{ end }} · {{ end -}}
+      {{- with $rel.tag }}{{ T "version" (dict "v" .) }}{{ with $rel.date }} · {{ time.Format ":date_long" . }}{{ end }} · {{ end -}}
       Windows · macOS · Linux · Android · Web
     </p>
     <img class="hero-shot" src="{{ relURL "img/ride.jpg" }}" width="1280" height="720"
-      alt="Riding a climb on the Chianti route: power, speed and cadence at the top, the climb's profile, the lap card with the route map, and the trainer card with the gear">
+      alt="{{ T "hero_alt" }}">
   </section>
 
   <section id="features" class="wrap">
-    <h2>Everything for the pain cave</h2>
+    <h2>{{ T "features_title" }}</h2>
     <div class="features">
-      {{- range hugo.Data.features }}
+      {{- range index hugo.Data.features .Language.Lang }}
       <article class="card">
         <h3>{{ .title }}</h3>
         <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
@@ -42,54 +50,55 @@
   </section>
 
   <section id="screenshots" class="wrap">
-    <h2>Screenshots</h2>
+    <h2>{{ T "screenshots_title" }}</h2>
     <div class="shots">
       {{- range hugo.Data.screenshots }}
+      {{- $src := relURL (printf "img/%s.jpg" .) }}
       <figure>
-        <a href="{{ relURL (printf "img/%s" .src) }}"><img src="{{ relURL (printf "img/%s" .src) }}" alt="{{ .alt }}" width="1280" height="720" loading="lazy"></a>
-        <figcaption>{{ .title }}</figcaption>
+        <a href="{{ $src }}"><img src="{{ $src }}" alt="{{ T (printf "shot_%s_alt" .) }}" width="1280" height="720" loading="lazy"></a>
+        <figcaption>{{ T (printf "shot_%s_title" .) }}</figcaption>
       </figure>
       {{- end }}
     </div>
   </section>
 
   <section id="download" class="wrap">
-    <h2>Download</h2>
-    <p class="section-lead">Free and open source.{{ with $rel.tag }} Latest version: <a href="{{ $rel.url }}">{{ . }}</a>.{{ end }}</p>
+    <h2>{{ T "download_title" }}</h2>
+    <p class="section-lead">{{ T "free_oss" }}{{ with $rel.tag }} {{ T "latest_version" (dict "link" (printf `<a href="%s">%s</a>` $rel.url .)) | safeHTML }}{{ end }}</p>
     <div class="downloads">
       {{- range $p := hugo.Data.platforms }}
       {{- $re := printf "%s$" (replaceRE `([.\-])` `\$1` .suffix) }}
       {{- with index (where $rel.assets "name" "like" $re) 0 }}
       <a class="card dl" data-os="{{ $p.id }}" href="{{ .browser_download_url }}" download>
         <strong>{{ $p.name }}</strong>
-        <span>{{ $p.kind }} · {{ printf "%.0f MB" (div .size 1048576.0) }}</span>
+        <span>{{ T (printf "kind_%s" $p.id) }} · {{ printf "%.0f MB" (div .size 1048576.0) }}</span>
       </a>
       {{- else }}
       {{- if not $rel.tag }}{{/* API unreachable at build: still offer the platform */}}
       <a class="card dl" data-os="{{ .id }}" href="{{ $rel.url }}">
-        <strong>{{ .name }}</strong><span>{{ .kind }}</span>
+        <strong>{{ .name }}</strong><span>{{ T (printf "kind_%s" .id) }}</span>
       </a>
       {{- end }}
       {{- end }}
       {{- end }}
       <a class="card dl" href="{{ relURL "app/" }}">
-        <strong>Web</strong><span>Chrome or Edge · Web Bluetooth · installable</span>
+        <strong>Web</strong><span>{{ T "kind_web" }}</span>
       </a>
     </div>
 
     <div class="more">
       <div class="card">
-        <h3>Android updates</h3>
-        <p>Add Roulibrr to <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{{ $gh }}">Obtainium</a> and it keeps the app updated from GitHub releases.</p>
+        <h3>{{ T "android_updates" }}</h3>
+        <p>{{ T "android_updates_body" (dict "link" (printf `<a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/%s">Obtainium</a>` $gh)) | safeHTML }}</p>
       </div>
       <div class="card">
         <h3>Nix</h3>
-        <p>Builds from source:</p>
+        <p>{{ T "nix_body" }}</p>
         <pre><code>nix run github:{{ site.Params.repo }}</code></pre>
       </div>
       <div class="card">
         <h3>Linux Snap</h3>
-        <p>Bluetooth access must be connected once:</p>
+        <p>{{ T "snap_body" }}</p>
         <pre><code>sudo snap install --dangerous roulibrr_*_amd64.snap
 sudo snap connect roulibrr:bluez</code></pre>
       </div>
@@ -97,17 +106,21 @@ sudo snap connect roulibrr:bluez</code></pre>
   </section>
 
   <section class="wrap privacy">
-    <h2>Your rides are yours</h2>
-    <p>Roulibrr has no accounts and never talks to a server. Your rides stay on your device until you export them yourself.</p>
+    <h2>{{ T "privacy_title" }}</h2>
+    <p>{{ T "privacy_body" }}</p>
   </section>
 </main>
 
 <footer class="wrap">
-  <p>Roulibrr is free software under the <a href="{{ $gh }}/blob/main/LICENSE">GPLv3</a>. ·
-    <a href="{{ $gh }}">Source</a> · <a href="{{ $gh }}/issues">Report a bug</a> · <a href="{{ $gh }}/releases">All releases</a></p>
+  <p>{{ T "footer_license" (dict "link" (printf `<a href="%s/blob/main/LICENSE">GPLv3</a>` $gh)) | safeHTML }} ·
+    <a href="{{ $gh }}">{{ T "footer_source" }}</a> · <a href="{{ $gh }}/issues">{{ T "footer_bug" }}</a> · <a href="{{ $gh }}/releases">{{ T "footer_releases" }}</a></p>
 </footer>
 
 <script>
+  document.querySelectorAll("[data-lang]").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.dataset.lang); } catch {}
+  }));
+
   // Point the hero button at the visitor's platform when we have a build for it.
   (() => {
     const ua = navigator.userAgent;
@@ -118,7 +131,7 @@ sudo snap connect roulibrr:bluez</code></pre>
     const btn = document.getElementById("primary-download");
     btn.href = card.href;
     if (card.hasAttribute("download")) btn.setAttribute("download", "");
-    btn.textContent = "Download for " + card.querySelector("strong").textContent;
+    btn.textContent = {{ T "download_for" (dict "os" "{os}") }}.replace("{os}", card.querySelector("strong").textContent);
     card.classList.add("current");
   })();
 </script>

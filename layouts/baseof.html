@@ -3,12 +3,30 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }} · {{ site.Params.tagline }}</title>
-  <meta name="description" content="{{ site.Params.description }}">
+  <title>{{ site.Title }} · {{ T "tagline" }}</title>
+  <meta name="description" content="{{ T "lead" }}">
   <meta name="theme-color" content="#0e1729">
-  <meta property="og:title" content="{{ site.Title }} · {{ site.Params.tagline }}">
-  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:title" content="{{ site.Title }} · {{ T "tagline" }}">
+  <meta property="og:description" content="{{ T "lead" }}">
   <meta property="og:image" content="{{ absURL "img/ride.jpg" }}">
+  {{- range .AllTranslations }}
+  <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+  {{- end }}
+  {{- if eq .Language.Lang hugo.Sites.Default.Language.Lang }}
+  {{- $others := dict }}{{ range .Translations }}{{ $others = merge $others (dict .Language.Lang .RelPermalink) }}{{ end }}
+  <script>
+    // First visit to the default language: follow the browser's languages to one this site has. A pick in the language menu sticks.
+    (() => {
+      try { if (localStorage.getItem("lang")) return; } catch { return; }
+      const others = {{ $others }};
+      for (const l of navigator.languages || [navigator.language]) {
+        const code = l.slice(0, 2).toLowerCase();
+        if (code === {{ .Language.Lang }}) return;
+        if (others[code]) return location.replace(others[code] + location.hash);
+      }
+    })();
+  </script>
+  {{- end }}
   <link rel="icon" href="{{ relURL "favicon.svg" }}" type="image/svg+xml">
   {{- with resources.Get "css/main.css" | minify | fingerprint }}
   <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">

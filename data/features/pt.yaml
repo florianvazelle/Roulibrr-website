@@ -1,0 +1,25 @@
+- title: Pedalar
+  items:
+    - "Pedaladas livres por um mundo 3D com seu ciclista na estrada"
+    - "Rotas reais: Alpe d'Huez, Mont Ventoux, Lago de Annecy e Chianti"
+    - "Recordes em subidas e perfil de altimetria com o mapa da rota"
+    - "Pausa e retomada automáticas, e continuar de onde parou após uma falha"
+- title: Treinos
+  items:
+    - "22 treinos, da zona 2 ao limiar e sweet spot"
+    - "O modo ERG mantém a potência-alvo por você"
+    - "Um editor de treinos com blocos constantes, em rampa e livres"
+    - "Importe treinos .zwo, .erg, .mrc e .fit"
+    - "Um gráfico do treino colorido por zona, e favoritos"
+- title: Dispositivos
+  items:
+    - "Rolos inteligentes via Bluetooth FTMS, com ERG e simulação"
+    - "Medidores de potência e cintas cardíacas"
+    - "Troca de marchas virtual com 24 marchas e controles estilo Zwift Click"
+    - "33 rolos compatíveis, calibração spin-down e um modo demo"
+- title: Seus dados
+  items:
+    - "Histórico de pedaladas e um relatório após cada pedalada"
+    - "Exporte em .fit (Strava, Garmin…) ou .gpx"
+    - "Uma imagem da pedalada para compartilhar, e perfis de ciclista"
+    - "As pedaladas ficam no seu dispositivo até você exportá-las"

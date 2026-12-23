@@ -1,0 +1,25 @@
+- title: Rodar
+  items:
+    - "Salidas libres por un mundo 3D con tu ciclista en la carretera"
+    - "Rutas reales: Alpe d'Huez, Mont Ventoux, Lac d'Annecy y Chianti"
+    - "Mejores marcas en puertos y perfil de altitud con el mapa de la ruta"
+    - "Pausa y reanudación automáticas, y retomar donde lo dejaste tras un cierre inesperado"
+- title: Entrenamientos
+  items:
+    - "22 entrenamientos, de zona 2 a umbral y sweet spot"
+    - "El modo ERG mantiene la potencia objetivo por ti"
+    - "Un editor de entrenamientos con bloques constantes, en rampa y libres"
+    - "Importa entrenamientos .zwo, .erg, .mrc y .fit"
+    - "Un gráfico del entrenamiento coloreado por zonas, y favoritos"
+- title: Dispositivos
+  items:
+    - "Rodillos inteligentes por Bluetooth FTMS, con ERG y simulación"
+    - "Potenciómetros y bandas de frecuencia cardiaca"
+    - "Cambio virtual con 24 marchas y mandos tipo Zwift Click"
+    - "33 rodillos compatibles, calibración spin-down y un modo demo"
+- title: Tus datos
+  items:
+    - "Historial de salidas y un informe después de cada salida"
+    - "Exporta en .fit (Strava, Garmin…) o .gpx"
+    - "Una imagen de la salida para compartir, y perfiles de ciclista"
+    - "Las salidas se quedan en tu dispositivo hasta que las exportes"

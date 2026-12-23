@@ -1,25 +1,20 @@
 # Matched against the latest release's asset names by suffix, so the version in the name doesn't matter.
+# The label under each name is the i18n key kind_<id>.
 - id: windows
   name: Windows
   suffix: "-windows.zip"
-  kind: "64-bit · zip"
 - id: macos
   name: macOS
   suffix: "-macos.zip"
-  kind: "Universal · zip"
 - id: linux
   name: Linux
   suffix: "-linux.zip"
-  kind: "x86_64 · zip"
 - id: android
   name: Android
   suffix: "-android.apk"
-  kind: "APK"
 - id: appimage
   name: AppImage
   suffix: ".AppImage"
-  kind: "Linux · one file"
 - id: snap
   name: Snap
   suffix: ".snap"
-  kind: "Linux · amd64"

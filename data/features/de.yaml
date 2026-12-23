@@ -1,0 +1,25 @@
+- title: Fahren
+  items:
+    - "Freie Fahrten durch eine 3D-Welt mit deinem Fahrer auf der Straße"
+    - "Echte Strecken: Alpe d'Huez, Mont Ventoux, Lac d'Annecy und Chianti"
+    - "Bestzeiten am Anstieg und ein Höhenprofil mit Streckenkarte"
+    - "Auto-Pause, Auto-Fortsetzen und nach einem Absturz dort weiterfahren, wo du warst"
+- title: Workouts
+  items:
+    - "22 Workouts, von Zone 2 bis Schwelle und Sweet Spot"
+    - "Der ERG-Modus hält die Zielleistung für dich"
+    - "Ein Workout-Editor mit konstanten, Rampen- und Freifahrt-Blöcken"
+    - "Import von .zwo-, .erg-, .mrc- und .fit-Workouts"
+    - "Ein nach Zonen eingefärbtes Workout-Diagramm und Favoriten"
+- title: Geräte
+  items:
+    - "Smart-Trainer über Bluetooth FTMS, mit ERG und Simulation"
+    - "Leistungsmesser und Herzfrequenzgurte"
+    - "Virtuelles Schalten mit 24 Gängen und Controller im Stil von Zwift Click"
+    - "33 unterstützte Trainer, Spin-down-Kalibrierung und ein Demo-Modus"
+- title: Deine Daten
+  items:
+    - "Fahrtenverlauf und ein Fahrtbericht nach jeder Fahrt"
+    - "Export als .fit (Strava, Garmin…) oder .gpx"
+    - "Ein Fahrtbild zum Teilen und Fahrerprofile"
+    - "Fahrten bleiben auf deinem Gerät, bis du sie exportierst"

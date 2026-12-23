@@ -79,3 +79,13 @@ pre { margin: 0; padding: .8rem 1rem; background: var(--bg); border: 1px solid v
 footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--muted); font-size: .95rem; text-align: center; }
 
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .dl { transition: none; } .btn:hover, .dl:hover { transform: none; } }
+
+.lang { position: relative; }
+.lang summary { color: var(--muted); font-weight: 600; cursor: pointer; list-style: none; }
+.lang summary::-webkit-details-marker { display: none; }
+.lang summary::after { content: " ▾"; }
+.lang summary:hover, .lang[open] summary { color: var(--text); }
+.lang ul { position: absolute; right: 0; z-index: 1; margin: .5rem 0 0; padding: .4rem 0; list-style: none; background: var(--bg-2); border: 1px solid var(--line); border-radius: var(--radius); min-width: 10rem; }
+.lang li a { display: block; padding: .35rem 1rem; }
+.lang a[aria-current] { color: var(--text); }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

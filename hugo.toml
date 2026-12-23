@@ -1,13 +1,41 @@
 # The deploy workflow overrides baseURL with the GitHub Pages URL.
 baseURL = "https://florianvazelle.github.io/roulibrr-website/"
 title = "Roulibrr"
-locale = "en"
+defaultContentLanguage = "en"
 disableKinds = ["taxonomy", "term", "section", "page", "rss"]
 
 [params]
   repo = "florianvazelle/Roulibrr"
-  tagline = "Indoor cycling, fully offline."
-  description = "Connect your smart trainer, pick a workout or a climb, and ride. No account, no ads, no analytics, no network."
+
+# English stays at the site root; the others live under /<lang>/. Strings are in i18n/, feature lists in data/features/.
+[languages.en]
+  label = "English"
+  locale = "en"
+  weight = 1
+[languages.fr]
+  label = "Français"
+  locale = "fr"
+  weight = 2
+[languages.de]
+  label = "Deutsch"
+  locale = "de"
+  weight = 3
+[languages.es]
+  label = "Español"
+  locale = "es"
+  weight = 4
+[languages.it]
+  label = "Italiano"
+  locale = "it"
+  weight = 5
+[languages.nl]
+  label = "Nederlands"
+  locale = "nl"
+  weight = 6
+[languages.pt]
+  label = "Português"
+  locale = "pt"
+  weight = 7
 
 # The latest release is read from the GitHub API at build time; refetch at most hourly locally.
 [caches.getresource]
