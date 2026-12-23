@@ -1,0 +1,14 @@
+# The deploy workflow overrides baseURL with the GitHub Pages URL.
+baseURL = "https://florianvazelle.github.io/roulibrr-website/"
+title = "Roulibrr"
+locale = "en"
+disableKinds = ["taxonomy", "term", "section", "page", "rss"]
+
+[params]
+  repo = "florianvazelle/Roulibrr"
+  tagline = "Indoor cycling, fully offline."
+  description = "Connect your smart trainer, pick a workout or a climb, and ride. No account, no ads, no analytics, no network."
+
+# The latest release is read from the GitHub API at build time; refetch at most hourly locally.
+[caches.getresource]
+  maxAge = "1h"

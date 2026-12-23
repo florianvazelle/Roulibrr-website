@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }} · {{ site.Params.tagline }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <meta name="theme-color" content="#0e1729">
+  <meta property="og:title" content="{{ site.Title }} · {{ site.Params.tagline }}">
+  <meta property="og:description" content="{{ site.Params.description }}">
+  <meta property="og:image" content="{{ absURL "img/ride.jpg" }}">
+  <link rel="icon" href="{{ relURL "favicon.svg" }}" type="image/svg+xml">
+  {{- with resources.Get "css/main.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+  {{- end }}
+</head>
+<body>
+  {{ block "main" . }}{{ end }}
+</body>
+</html>

@@ -1,0 +1,125 @@
+{{ define "main" }}
+{{- $rel := partialCached "release.html" . -}}
+{{- $gh := printf "https://github.com/%s" site.Params.repo -}}
+
+<header class="nav wrap">
+  <a class="brand" href="{{ relURL "" }}"><img src="{{ relURL "img/icon.svg" }}" alt="" width="32" height="32">Roulibrr</a>
+  <nav aria-label="Main">
+    <a href="#features">Features</a>
+    <a href="#screenshots">Screenshots</a>
+    <a href="#download">Download</a>
+    <a href="{{ $gh }}">GitHub</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero wrap">
+    <img class="hero-icon" src="{{ relURL "img/icon.svg" }}" alt="" width="96" height="96">
+    <h1>{{ site.Params.tagline }}</h1>
+    <p class="lead">{{ site.Params.description }}</p>
+    <div class="cta">
+      <a id="primary-download" class="btn btn-primary" href="#download">Download</a>
+      <a class="btn" href="{{ relURL "app/" }}">Play in your browser</a>
+    </div>
+    <p class="meta">
+      {{- with $rel.tag }}Version {{ . }}{{ with $rel.date }} · {{ time.Format "January 2, 2006" . }}{{ end }} · {{ end -}}
+      Windows · macOS · Linux · Android · Web
+    </p>
+    <img class="hero-shot" src="{{ relURL "img/ride.jpg" }}" width="1280" height="720"
+      alt="Riding a climb on the Chianti route: power, speed and cadence at the top, the climb's profile, the lap card with the route map, and the trainer card with the gear">
+  </section>
+
+  <section id="features" class="wrap">
+    <h2>Everything for the pain cave</h2>
+    <div class="features">
+      {{- range hugo.Data.features }}
+      <article class="card">
+        <h3>{{ .title }}</h3>
+        <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+      </article>
+      {{- end }}
+    </div>
+  </section>
+
+  <section id="screenshots" class="wrap">
+    <h2>Screenshots</h2>
+    <div class="shots">
+      {{- range hugo.Data.screenshots }}
+      <figure>
+        <a href="{{ relURL (printf "img/%s" .src) }}"><img src="{{ relURL (printf "img/%s" .src) }}" alt="{{ .alt }}" width="1280" height="720" loading="lazy"></a>
+        <figcaption>{{ .title }}</figcaption>
+      </figure>
+      {{- end }}
+    </div>
+  </section>
+
+  <section id="download" class="wrap">
+    <h2>Download</h2>
+    <p class="section-lead">Free and open source.{{ with $rel.tag }} Latest version: <a href="{{ $rel.url }}">{{ . }}</a>.{{ end }}</p>
+    <div class="downloads">
+      {{- range $p := hugo.Data.platforms }}
+      {{- $re := printf "%s$" (replaceRE `([.\-])` `\$1` .suffix) }}
+      {{- with index (where $rel.assets "name" "like" $re) 0 }}
+      <a class="card dl" data-os="{{ $p.id }}" href="{{ .browser_download_url }}" download>
+        <strong>{{ $p.name }}</strong>
+        <span>{{ $p.kind }} · {{ printf "%.0f MB" (div .size 1048576.0) }}</span>
+      </a>
+      {{- else }}
+      {{- if not $rel.tag }}{{/* API unreachable at build: still offer the platform */}}
+      <a class="card dl" data-os="{{ .id }}" href="{{ $rel.url }}">
+        <strong>{{ .name }}</strong><span>{{ .kind }}</span>
+      </a>
+      {{- end }}
+      {{- end }}
+      {{- end }}
+      <a class="card dl" href="{{ relURL "app/" }}">
+        <strong>Web</strong><span>Chrome or Edge · Web Bluetooth · installable</span>
+      </a>
+    </div>
+
+    <div class="more">
+      <div class="card">
+        <h3>Android updates</h3>
+        <p>Add Roulibrr to <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/{{ $gh }}">Obtainium</a> and it keeps the app updated from GitHub releases.</p>
+      </div>
+      <div class="card">
+        <h3>Nix</h3>
+        <p>Builds from source:</p>
+        <pre><code>nix run github:{{ site.Params.repo }}</code></pre>
+      </div>
+      <div class="card">
+        <h3>Linux Snap</h3>
+        <p>Bluetooth access must be connected once:</p>
+        <pre><code>sudo snap install --dangerous roulibrr_*_amd64.snap
+sudo snap connect roulibrr:bluez</code></pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap privacy">
+    <h2>Your rides are yours</h2>
+    <p>Roulibrr has no accounts and never talks to a server. Your rides stay on your device until you export them yourself.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>Roulibrr is free software under the <a href="{{ $gh }}/blob/main/LICENSE">GPLv3</a>. ·
+    <a href="{{ $gh }}">Source</a> · <a href="{{ $gh }}/issues">Report a bug</a> · <a href="{{ $gh }}/releases">All releases</a></p>
+</footer>
+
+<script>
+  // Point the hero button at the visitor's platform when we have a build for it.
+  (() => {
+    const ua = navigator.userAgent;
+    const os = /Android/i.test(ua) ? "android" : /iPhone|iPad|iPod/i.test(ua) ? "" :
+      /Windows/i.test(ua) ? "windows" : /Mac/i.test(ua) ? "macos" : /Linux|X11/i.test(ua) ? "linux" : "";
+    const card = os && document.querySelector(`.dl[data-os="${os}"]`);
+    if (!card) return;
+    const btn = document.getElementById("primary-download");
+    btn.href = card.href;
+    if (card.hasAttribute("download")) btn.setAttribute("download", "");
+    btn.textContent = "Download for " + card.querySelector("strong").textContent;
+    card.classList.add("current");
+  })();
+</script>
+{{ end }}

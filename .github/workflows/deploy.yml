@@ -1,0 +1,68 @@
+# Builds the Hugo site and deploys it to GitHub Pages, with the web version of the
+# latest Roulibrr release unpacked under /app/. Download links are resolved at build
+# time from the latest release, so rebuild after each release (daily schedule, manual
+# run, or a repository_dispatch "roulibrr-release" sent from the Roulibrr release job).
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  repository_dispatch:
+    types: [roulibrr-release]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.170.1
+  APP_REPO: florianvazelle/Roulibrr
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Hugo
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_extended_${HUGO_VERSION}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Build site
+        env:
+          HUGO_GITHUB_TOKEN: ${{ github.token }}  # avoids the API's shared anonymous rate limit
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --gc --minify --panicOnWarning --baseURL "$BASE_URL/"
+      - name: Add the web version from the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo "$APP_REPO" --pattern '*-web.zip' --dir "$RUNNER_TEMP/web"
+          mkdir -p public/app
+          unzip -q "$RUNNER_TEMP"/web/*-web.zip -d public/app
+          test -f public/app/index.html
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

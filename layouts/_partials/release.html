@@ -1,0 +1,15 @@
+{{- /* Latest GitHub release of site.Params.repo: dict tag, url, date, assets. Falls back to the releases page. */ -}}
+{{- $repo := site.Params.repo -}}
+{{- $r := dict "tag" "" "url" (printf "https://github.com/%s/releases/latest" $repo) "date" "" "assets" slice -}}
+{{- $headers := dict "Accept" "application/vnd.github+json" -}}
+{{- with getenv "HUGO_GITHUB_TOKEN" }}{{ $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
+{{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s/releases/latest" $repo) (dict "headers" $headers)) -}}
+  {{- with .Err -}}
+    {{- warnf "Could not read the latest release, download links go to the releases page: %s" . -}}
+  {{- else with .Value -}}
+    {{- with . | transform.Unmarshal -}}
+      {{- $r = dict "tag" .tag_name "url" .html_url "date" .published_at "assets" .assets -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $r -}}

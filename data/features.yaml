@@ -1,0 +1,24 @@
+- title: Riding
+  items:
+    - "Free rides through a 3D world with your rider on the road"
+    - "Real routes: Alpe d'Huez, Mont Ventoux, Lac d'Annecy and Chianti"
+    - "Climb bests and an elevation profile with the route map"
+    - "Auto-pause, auto-resume, and resume after a crash where you left off"
+- title: Workouts
+  items:
+    - "22 workouts, from Zone 2 to threshold and sweet spot"
+    - "ERG mode holds the target power for you"
+    - "Import .zwo, .erg, .mrc and .fit workouts"
+    - "A workout chart coloured by zone, and favourites"
+- title: Devices
+  items:
+    - "Smart trainers over Bluetooth FTMS, with ERG and simulation"
+    - "Power meters and heart rate straps"
+    - "Virtual shifting with 24 gears, and Zwift Click style controllers"
+    - "33 supported trainers, spin-down calibration, and a demo mode"
+- title: Your data
+  items:
+    - "Ride history and a ride report after every ride"
+    - "Export as .fit (Strava, Garmin…) or .gpx"
+    - "A ride card image to share, and rider profiles"
+    - "Rides stay on your device until you export them"
