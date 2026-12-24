@@ -44,7 +44,7 @@
       {{- range index hugo.Data.features .Language.Lang }}
       <article class="card">
         <h3>{{ .title }}</h3>
-        <ul>{{ range .items }}<li>{{ . }}</li>{{ end }}</ul>
+        <ul>{{ range .items }}<li>{{ . | markdownify }}</li>{{ end }}</ul>
       </article>
       {{- end }}
     </div>
