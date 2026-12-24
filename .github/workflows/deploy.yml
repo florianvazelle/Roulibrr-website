@@ -37,9 +37,12 @@ jobs:
           sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
       - id: pages
         uses: actions/configure-pages@v5
+      - name: Read the latest release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api "repos/$APP_REPO/releases/latest" > data/release.json
       - name: Build site
         env:
-          HUGO_GITHUB_TOKEN: ${{ github.token }}  # avoids the API's shared anonymous rate limit
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: hugo --gc --minify --panicOnWarning --baseURL "$BASE_URL/"
       - name: Add the web version from the latest release

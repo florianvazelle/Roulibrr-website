@@ -3,7 +3,10 @@
 {{- $r := dict "tag" "" "url" (printf "https://github.com/%s/releases/latest" $repo) "date" "" "assets" slice -}}
 {{- $headers := dict "Accept" "application/vnd.github+json" -}}
 {{- with getenv "HUGO_GITHUB_TOKEN" }}{{ $headers = merge $headers (dict "Authorization" (printf "Bearer %s" .)) }}{{ end -}}
-{{- with try (resources.GetRemote (printf "https://api.github.com/repos/%s/releases/latest" $repo) (dict "headers" $headers)) -}}
+{{- with hugo.Data.release -}}
+  {{- /* Written by the deploy workflow with `gh api`: Hugo's HTTP policy can refuse the runner's DNS answer for api.github.com. */ -}}
+  {{- $r = dict "tag" .tag_name "url" .html_url "date" .published_at "assets" .assets -}}
+{{- else with try (resources.GetRemote (printf "https://api.github.com/repos/%s/releases/latest" $repo) (dict "headers" $headers)) -}}
   {{- with .Err -}}
     {{- warnf "Could not read the latest release, download links go to the releases page: %s" . -}}
   {{- else with .Value -}}
