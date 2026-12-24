@@ -1,5 +1,5 @@
 # The deploy workflow overrides baseURL with the GitHub Pages URL.
-baseURL = "https://florianvazelle.github.io/roulibrr-website/"
+baseURL = "https://roulibrr.com/"
 title = "Roulibrr"
 defaultContentLanguage = "en"
 disableKinds = ["taxonomy", "term", "section", "rss"]
