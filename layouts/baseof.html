@@ -6,6 +6,8 @@
   <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }} · {{ T "tagline" }}</title>
   <meta name="description" content="{{ T "lead" }}">
   <meta name="theme-color" content="#0e1729">
+  {{- /* A meta tag, not robots.txt: on a GitHub Pages project site robots.txt would sit under /roulibrr-website/, where crawlers never read it. */}}
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta property="og:title" content="{{ site.Title }} · {{ T "tagline" }}">
   <meta property="og:description" content="{{ T "lead" }}">
   <meta property="og:image" content="{{ absURL "img/ride.jpg" }}">
