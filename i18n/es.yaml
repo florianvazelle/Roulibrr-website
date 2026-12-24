@@ -3,6 +3,7 @@ lead: "Conecta tu rodillo inteligente, elige un entrenamiento o un puerto y peda
 language: "Idioma"
 nav_features: "Funciones"
 nav_screenshots: "Capturas"
+nav_docs: "Guía"
 download: "Descargar"
 download_for: "Descargar para {{ .os }}"
 play_browser: "Probar en el navegador"

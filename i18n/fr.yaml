@@ -3,6 +3,7 @@ lead: "Connectez votre home trainer, choisissez une séance ou un col, et roulez
 language: "Langue"
 nav_features: "Fonctionnalités"
 nav_screenshots: "Captures d'écran"
+nav_docs: "Guide"
 download: "Télécharger"
 download_for: "Télécharger pour {{ .os }}"
 play_browser: "Essayer dans le navigateur"

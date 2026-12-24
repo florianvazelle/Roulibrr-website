@@ -1,0 +1,15 @@
+{{ define "main" }}
+<header class="nav wrap">
+  <a class="brand" href="{{ site.Home.RelPermalink }}"><img src="{{ relURL "img/icon.svg" }}" alt="" width="32" height="32">Roulibrr</a>
+  <nav aria-label="Main">
+    <a href="{{ site.Home.RelPermalink }}#download">{{ T "download" }}</a>
+    <a href="https://github.com/{{ site.Params.repo }}">GitHub</a>
+  </nav>
+</header>
+<main class="wrap docs">
+  <h1>{{ .Title }}</h1>
+  <p class="lead">{{ .Description }}</p>
+  <nav class="card toc" aria-label="Contents">{{ .TableOfContents }}</nav>
+  {{ .Content }}
+</main>
+{{ end }}

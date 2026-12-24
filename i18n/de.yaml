@@ -3,6 +3,7 @@ lead: "Verbinde deinen Smart-Trainer, wähle ein Workout oder einen Anstieg und 
 language: "Sprache"
 nav_features: "Funktionen"
 nav_screenshots: "Screenshots"
+nav_docs: "Anleitung"
 download: "Herunterladen"
 download_for: "Für {{ .os }} herunterladen"
 play_browser: "Im Browser starten"

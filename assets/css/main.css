@@ -89,3 +89,32 @@ footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--mu
 .lang li a { display: block; padding: .35rem 1rem; }
 .lang a[aria-current] { color: var(--text); }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Docs page: screenshots with numbered red boxes (layouts/_shortcodes/shot.html) */
+.docs { padding-bottom: 4rem; }
+.docs h1 { text-align: left; }
+.docs .lead { margin: 0 0 2rem; }
+.docs h2 { margin-top: 3.5rem; }
+.docs h3 { margin-top: 2rem; }
+.docs p, .docs li, .docs td { color: var(--muted); }
+.docs strong { color: var(--text); }
+.docs li + li { margin-top: .35rem; }
+.docs table { border-collapse: collapse; }
+.docs th, .docs td { text-align: left; padding: .4rem 1rem .4rem 0; border-bottom: 1px solid var(--line); }
+.docs td code { font: 600 .9rem "Barlow", sans-serif; color: var(--text); background: var(--bg-2); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; padding: .05rem .45rem; }
+.toc ul { margin: 0; padding-left: 1.1rem; columns: 14rem; }
+.toc ul ul { display: none; }
+.annotated { position: relative; margin: 1.5rem 0; }
+.annotated img { border-radius: 10px; border: 1px solid var(--line); }
+.mark { position: absolute; border: 3px solid #ff3b30; border-radius: 6px; box-shadow: 0 0 0 1px #0006; }
+.mark span {
+  position: absolute; top: -.85rem; left: -.85rem; width: 1.7rem; height: 1.7rem; border-radius: 50%;
+  display: grid; place-items: center; background: #ff3b30; color: #fff; font: 600 .85rem/1 "Barlow", sans-serif; box-shadow: 0 2px 6px #0008;
+}
+
+/* Screenshot zoom (dialog in layouts/baseof.html) */
+a.zoom { display: block; cursor: zoom-in; }
+#zoom { padding: 0; border: 0; background: none; overflow: visible; max-width: none; max-height: none; width: min(96vw, 96vh * 16 / 9); cursor: zoom-out; }
+#zoom::backdrop { background: #000d; }
+#zoom .annotated { margin: 0; }
+#zoom img { width: 100%; }

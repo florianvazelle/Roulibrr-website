@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ site.Title }} · {{ T "tagline" }}</title>
+  <title>{{ if not .IsHome }}{{ .Title }} · {{ end }}{{ site.Title }} · {{ T "tagline" }}</title>
   <meta name="description" content="{{ T "lead" }}">
   <meta name="theme-color" content="#0e1729">
   <meta property="og:title" content="{{ site.Title }} · {{ T "tagline" }}">
@@ -34,5 +34,20 @@
 </head>
 <body>
   {{ block "main" . }}{{ end }}
+  <dialog id="zoom"></dialog>
+  <script>
+    // Screenshot links open full size in a dialog; any click or Esc closes it. Without JS the link opens the image.
+    (() => {
+      const d = document.getElementById("zoom");
+      document.addEventListener("click", e => {
+        if (d.open) { e.preventDefault(); return d.close(); }
+        const a = e.target.closest("a.zoom");
+        if (!a) return;
+        e.preventDefault();
+        d.replaceChildren((a.closest(".annotated") || a.querySelector("img")).cloneNode(true));
+        d.showModal();
+      });
+    })();
+  </script>
 </body>
 </html>

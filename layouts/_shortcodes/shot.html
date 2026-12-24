@@ -1,0 +1,11 @@
+{{- /* Screenshot from static/img/ with numbered red boxes. Usage: {{< shot "name" "alt text" >}} one "x y w h" line per box, in pixels of the 1280×720 shot {{< /shot >}}. Box n matches item n of the list that follows. */ -}}
+{{- $name := .Get 0 -}}
+<figure class="annotated">
+  {{- $src := relURL (printf "img/%s.jpg" $name) }}
+  <a class="zoom" href="{{ $src }}"><img src="{{ $src }}" alt="{{ .Get 1 }}" width="1280" height="720" loading="lazy"></a>
+  {{- range $i, $line := split (trim .Inner "\n ") "\n" }}
+  {{- $b := findRE `\d+` $line }}
+  {{- if ne (len $b) 4 }}{{ errorf "shot %q: line %d needs x y w h: %q" $name (add $i 1) $line }}{{ end }}
+  <span class="mark" aria-hidden="true" style="left:{{ div (float (index $b 0)) 12.8 }}%;top:{{ div (float (index $b 1)) 7.2 }}%;width:{{ div (float (index $b 2)) 12.8 }}%;height:{{ div (float (index $b 3)) 7.2 }}%"><span>{{ add $i 1 }}</span></span>
+  {{- end }}
+</figure>

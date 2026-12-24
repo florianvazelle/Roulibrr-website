@@ -3,6 +3,7 @@ lead: "Collega il tuo rullo smart, scegli un allenamento o una salita e pedala. 
 language: "Lingua"
 nav_features: "Funzionalità"
 nav_screenshots: "Screenshot"
+nav_docs: "Guida"
 download: "Scarica"
 download_for: "Scarica per {{ .os }}"
 play_browser: "Prova nel browser"

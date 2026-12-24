@@ -3,6 +3,7 @@ lead: "Verbind je slimme fietstrainer, kies een training of een klim en fiets. G
 language: "Taal"
 nav_features: "Functies"
 nav_screenshots: "Screenshots"
+nav_docs: "Handleiding"
 download: "Downloaden"
 download_for: "Downloaden voor {{ .os }}"
 play_browser: "Probeer in je browser"

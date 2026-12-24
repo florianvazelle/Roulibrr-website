@@ -3,6 +3,7 @@ lead: "Conecte seu rolo inteligente, escolha um treino ou uma subida e pedale. S
 language: "Idioma"
 nav_features: "Recursos"
 nav_screenshots: "Capturas de tela"
+nav_docs: "Guia"
 download: "Baixar"
 download_for: "Baixar para {{ .os }}"
 play_browser: "Experimentar no navegador"

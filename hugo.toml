@@ -2,7 +2,7 @@
 baseURL = "https://florianvazelle.github.io/roulibrr-website/"
 title = "Roulibrr"
 defaultContentLanguage = "en"
-disableKinds = ["taxonomy", "term", "section", "page", "rss"]
+disableKinds = ["taxonomy", "term", "section", "rss"]
 
 [params]
   repo = "florianvazelle/Roulibrr"

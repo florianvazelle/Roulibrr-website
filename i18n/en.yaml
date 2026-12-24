@@ -4,6 +4,7 @@ lead: "Connect your smart trainer, pick a workout or a climb, and ride. No accou
 language: "Language"
 nav_features: "Features"
 nav_screenshots: "Screenshots"
+nav_docs: "Guide"
 download: "Download"
 download_for: "Download for {{ .os }}"
 play_browser: "Play in your browser"
