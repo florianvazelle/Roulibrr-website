@@ -177,20 +177,50 @@ To change a workout from the library, edit a copy of it.
 ## Routes
 
 {{< shot "routes" "The routes screen" >}}
-843 96 112 45
-966 96 154 45
+723 96 110 45
+844 96 112 45
+967 96 154 45
 160 153 960 52
-160 385 960 143
-160 533 910 55
-1027 649 97 50
+916 389 88 45
+160 445 960 83
+160 535 960 78
+1029 650 95 48
 {{< /shot >}}
 
-1. **Import GPX** adds your own route from a `.gpx` file. A file without elevation data is ridden flat.
-2. **Import map pack** adds a map pack: the real terrain and roads around routes.
-3. **Route.** Its length, how much climbing it has, whether it comes with the app (**bundled**) or you imported it, and **real terrain** when a map pack covers it. Pick a route to select it; pick it again to ride it. A route you imported has a **Delete** button.
-4. **Map packs** you added, with their size. **Delete** removes one.
-5. **Credits** for the map and elevation data.
-6. **Ride** starts the selected route.
+1. **New route** opens the [route editor](#route-editor) to draw your own route. It needs a map pack with roads: until you add one, the button stays greyed out.
+2. **Import GPX** adds your own route from a `.gpx` file. A file without elevation data is ridden flat.
+3. **Import map pack** adds a map pack: the real terrain and roads around routes. A message near the bottom says whether it worked.
+4. **Route.** Its length, how much climbing it has, whether it comes with the app (**bundled**), you imported it, or you drew it (**drawn**), and **real terrain** when a map pack covers it. Pick a route to select it; pick it again to ride it.
+5. **Edit** opens a route you drew in the route editor. Routes you imported or drew also have a **Delete** button.
+6. **Map packs** you added, with their size. **Delete** removes one.
+7. **Credits** for the map and elevation data.
+8. **Ride** starts the selected route.
+
+## Route editor
+
+Draw your own route on the real roads of a map pack. Open it with **New route**, or **Edit** on a route you drew, in [Routes](#routes).
+
+{{< shot "route-editor" "The route editor" >}}
+80 98 882 60
+976 98 224 48
+80 171 1120 392
+86 176 238 22
+80 575 1120 64
+812 651 190 46
+1012 651 89 46
+1109 649 93 50
+{{< /shot >}}
+
+1. **Name** of the route.
+2. **Distance and climbing** of the route so far.
+3. **Map.** Tap or click to add a point: the route, in green, follows the roads from the last point to it. The start is the white dot. Drag to move the map, and zoom with the mouse wheel, a pinch, **+** and **−**, or the shoulder buttons of a controller.
+4. **Road level.** Zoomed out, the route follows the big roads only. Zoom in to about the size of a département to draw on every road. If a point can't be added, a message at the bottom of the map says why, for example **No road near this point** or **Too far for one leg: add a point in between**.
+5. **Elevation profile** of the route, from the map pack's terrain.
+6. **Undo** removes the last point. **Clear** removes every point, after you confirm.
+7. **Save** keeps the route in your list and goes back to Routes. It needs a name and at least two points.
+8. **Ride** saves the route and starts riding it.
+
+With a keyboard or controller, press **Enter** (A) on the map to take it. Then the arrows or the stick move it, **Enter** adds a point at the crosshair, and **Esc** gives the arrows back. **Back** asks before it discards changes you haven't saved.
 
 ## Ride report
 
