@@ -48,12 +48,12 @@ The ride starts on your first pedal strokes. It pauses by itself when you stop p
 
 {{< shot "ride" "Riding a climb on the Chianti route" >}}
 16 16 284 45
-421 27 133 127
-562 27 300 50
-564 88 293 111
+418 27 136 127
+560 27 304 50
+564 89 298 111
 1092 16 172 45
-16 423 257 178
-976 429 288 172
+16 421 262 180
+976 370 288 231
 16 605 1248 99
 {{< /shot >}}
 
@@ -72,8 +72,8 @@ On a route, a **sprint** against a rival can show up on the way.
 
 {{< shot "ride-before" "The ride screen before the first pedal stroke, with the time of day picker" >}}
 16 16 79 45
-563 88 283 88
-450 199 380 93
+564 89 290 88
+440 200 399 93
 {{< /shot >}}
 
 1. **Back** leaves without riding. Once you pedal, it turns into **Pause**, **Lap** and **Finish**.
