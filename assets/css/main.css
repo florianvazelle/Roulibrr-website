@@ -65,9 +65,10 @@ section { padding-block: 4.5rem; }
 
 .section-lead { color: var(--muted); margin-top: -.6rem; }
 .downloads { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 1.5rem; }
-.dl { display: flex; flex-direction: column; gap: .2rem; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
+.dl { position: relative; display: flex; flex-direction: column; gap: .2rem; text-decoration: none; color: var(--text); transition: border-color .15s, transform .15s; }
 .dl strong { font: 800 1.6rem "Barlow Condensed", sans-serif; text-transform: uppercase; }
 .dl span { color: var(--muted); font-size: .95rem; }
+.dl img { position: absolute; right: 1.5rem; top: 50%; translate: 0 -50%; }
 .dl:hover { border-color: var(--green); transform: translateY(-2px); }
 .dl.current { border-color: var(--green); box-shadow: 0 0 0 1px var(--green); }
 .more { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem; margin-top: 2rem; }

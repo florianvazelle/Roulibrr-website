@@ -106,6 +106,27 @@ sudo snap connect roulibrr:bluez</code></pre>
     </div>
   </section>
 
+  {{- /* Named roulibrr-<version>-<area>.ridepack; hidden while the latest release has none. */}}
+  {{- with where $rel.assets "name" "like" `\.ridepack$` }}
+  <section id="map-packs" class="wrap">
+    <h2>{{ T "packs_title" }}</h2>
+    <p class="section-lead">{{ T "packs_body" | safeHTML }}</p>
+    <div class="downloads">
+      {{- range . }}
+      {{- $area := replaceRE `^roulibrr-[^-]+-(.+)\.ridepack$` "$1" .name }}
+      <a class="card dl" href="{{ .browser_download_url }}" download>
+        {{- $map := printf "img/pack-%s.svg" $area }}
+        {{- if fileExists (printf "static/%s" $map) }}
+        <img src="{{ relURL $map }}" alt="" width="72" height="72">
+        {{- end }}
+        <strong>{{ T (printf "pack_%s" $area) | default (humanize $area) }}</strong>
+        <span>.ridepack · {{ printf "%.0f MB" (div .size 1048576.0) }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  {{- end }}
+
   <section class="wrap privacy">
     <h2>{{ T "privacy_title" }}</h2>
     <p>{{ T "privacy_body" }}</p>

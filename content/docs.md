@@ -189,7 +189,7 @@ To change a workout from the library, edit a copy of it.
 
 1. **New route** opens the [route editor](#route-editor) to draw your own route. It needs a map pack with roads: until you add one, the button stays greyed out.
 2. **Import GPX** adds your own route from a `.gpx` file. A file without elevation data is ridden flat.
-3. **Import map pack** adds a map pack: the real terrain and roads around routes. A message near the bottom says whether it worked.
+3. **Import map pack** adds a map pack: the real terrain and roads around routes. Releases that include packs have them as `.ridepack` files on the [releases page](https://github.com/florianvazelle/Roulibrr/releases). Not in the web version. A message near the bottom says whether it worked.
 4. **Route.** Its length, how much climbing it has, whether it comes with the app (**bundled**), you imported it, or you drew it (**drawn**), and **real terrain** when a map pack covers it. Pick a route to select it; pick it again to ride it.
 5. **Edit** opens a route you drew in the route editor. Routes you imported or drew also have a **Delete** button.
 6. **Map packs** you added, with their size. **Delete** removes one.
