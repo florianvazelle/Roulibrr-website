@@ -41,7 +41,7 @@ shot_workout-editor_alt: "Editor de entrenamientos: el nombre, el tiempo total, 
 shot_ride-report_title: "Informe de la salida"
 shot_ride-report_alt: "Informe de la salida: distancia, tiempo en movimiento, potencia media y carga de entrenamiento, y después el gráfico de potencia y frecuencia cardiaca"
 shot_devices_title: "Dispositivos"
-shot_devices_alt: "Dispositivos: tarjetas del rodillo, la frecuencia cardiaca y el mando con Reconnect, y el interruptor Scan"
+shot_devices_alt: "Dispositivos: tarjetas del rodillo, el potenciómetro, la velocidad / cadencia, la frecuencia cardiaca y el mando con Reconnect, y el interruptor Scan"
 shot_profile_title: "Perfil"
 shot_profile_alt: "Perfil: el nombre del ciclista, los pesos, el FTP, las unidades y el idioma"
 shot_route-editor_title: "Editor de rutas"

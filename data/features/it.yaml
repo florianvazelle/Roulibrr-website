@@ -8,16 +8,16 @@
 - title: Allenamenti
   items:
     - "**22 allenamenti**, dalla zona 2 alla soglia e allo sweet spot"
-    - "La **modalità ERG** mantiene la potenza target per te"
+    - "La **modalità ERG** mantiene la potenza target per te, negli allenamenti e nelle uscite libere"
     - "Un **editor di allenamenti** con blocchi costanti, a rampa e liberi"
     - "**Importa allenamenti .zwo, .erg, .mrc e .fit**"
     - "Un grafico dell'allenamento **colorato per zona**, e i preferiti"
 - title: Dispositivi
   items:
-    - "Rulli smart via **Bluetooth FTMS**, con ERG e simulazione"
-    - "**Misuratori di potenza** e **fasce cardio**"
-    - "**Cambio virtuale** a 24 rapporti e controller in stile Zwift Click"
-    - "**33 rulli supportati**, calibrazione spin-down e una modalità demo"
+    - "Rulli smart via **Bluetooth FTMS** o con il protocollo Tacx, con ERG e simulazione"
+    - "**Misuratori di potenza**, **sensori di cadenza** e **fasce cardio**, insieme al tuo rullo"
+    - "**Cambio virtuale** a 24 rapporti e controller Zwift o OpenBikeControl"
+    - "**38 rulli supportati**, calibrazione spin-down e una modalità demo"
 - title: I tuoi dati
   items:
     - "Storico delle uscite e un **resoconto dopo ogni uscita**"

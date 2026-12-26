@@ -8,16 +8,16 @@
 - title: Treinos
   items:
     - "**22 treinos**, da zona 2 ao limiar e sweet spot"
-    - "O **modo ERG** mantém a potência-alvo por você"
+    - "O **modo ERG** mantém a potência-alvo por você, em treinos e pedais livres"
     - "Um **editor de treinos** com blocos constantes, em rampa e livres"
     - "**Importe treinos .zwo, .erg, .mrc e .fit**"
     - "Um gráfico do treino **colorido por zona**, e favoritos"
 - title: Dispositivos
   items:
-    - "Rolos inteligentes via **Bluetooth FTMS**, com ERG e simulação"
-    - "**Medidores de potência** e **cintas cardíacas**"
-    - "**Troca de marchas virtual** com 24 marchas e controles estilo Zwift Click"
-    - "**33 rolos compatíveis**, calibração spin-down e um modo demo"
+    - "Rolos inteligentes via **Bluetooth FTMS** ou o protocolo próprio da Tacx, com ERG e simulação"
+    - "**Medidores de potência**, **sensores de cadência** e **cintas cardíacas**, junto com o seu rolo"
+    - "**Troca de marchas virtual** com 24 marchas e controles Zwift ou OpenBikeControl"
+    - "**38 rolos compatíveis**, calibração spin-down e um modo demo"
 - title: Seus dados
   items:
     - "Histórico de pedaladas e um **relatório após cada pedalada**"

@@ -8,16 +8,16 @@
 - title: Entrenamientos
   items:
     - "**22 entrenamientos**, de zona 2 a umbral y sweet spot"
-    - "El **modo ERG** mantiene la potencia objetivo por ti"
+    - "El **modo ERG** mantiene la potencia objetivo por ti, en entrenamientos y en rodajes libres"
     - "Un **editor de entrenamientos** con bloques constantes, en rampa y libres"
     - "**Importa entrenamientos .zwo, .erg, .mrc y .fit**"
     - "Un gráfico del entrenamiento **coloreado por zonas**, y favoritos"
 - title: Dispositivos
   items:
-    - "Rodillos inteligentes por **Bluetooth FTMS**, con ERG y simulación"
-    - "**Potenciómetros** y **bandas de frecuencia cardiaca**"
-    - "**Cambio virtual** con 24 marchas y mandos tipo Zwift Click"
-    - "**33 rodillos compatibles**, calibración spin-down y un modo demo"
+    - "Rodillos inteligentes por **Bluetooth FTMS** o el protocolo propio de Tacx, con ERG y simulación"
+    - "**Potenciómetros**, **sensores de cadencia** y **bandas de frecuencia cardiaca**, junto con tu rodillo"
+    - "**Cambio virtual** con 24 marchas y mandos de Zwift u OpenBikeControl"
+    - "**38 rodillos compatibles**, calibración spin-down y un modo demo"
 - title: Tus datos
   items:
     - "Historial de salidas y un **informe después de cada salida**"

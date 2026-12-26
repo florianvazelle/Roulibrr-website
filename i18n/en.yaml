@@ -46,7 +46,7 @@ shot_workout-editor_alt: "Workout editor: the name, total time, load and intensi
 shot_ride-report_title: "Ride report"
 shot_ride-report_alt: "Ride report: distance, moving time, average power and training load, then the power and heart rate chart"
 shot_devices_title: "Devices"
-shot_devices_alt: "Devices: trainer, heart rate and controller tiles with Reconnect, and the Scan switch"
+shot_devices_alt: "Devices: trainer, power meter, speed / cadence, heart rate and controller tiles with Reconnect, and the Scan switch"
 shot_profile_title: "Profile"
 shot_profile_alt: "Profile: the rider's name, weights, FTP, units and language"
 shot_route-editor_title: "Route editor"

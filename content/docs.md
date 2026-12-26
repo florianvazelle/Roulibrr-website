@@ -6,7 +6,7 @@ description: "Every screen of Roulibrr and what each button does. The numbers in
 ## Getting started
 
 1. **Wake your devices.** Turn the pedals so your trainer wakes up, and put on your heart rate strap.
-2. **Connect them.** On the home screen, pick **Devices** and connect your trainer. See [Devices](#devices).
+2. **Connect them.** On the home screen, pick **Devices** and connect your trainer or power meter. See [Devices](#devices).
 3. **Set your FTP.** Open **Profile** and enter your weight and FTP, or take the FTP test. Every workout target follows your FTP. See [Profile](#profile).
 4. **Ride.** Pick **Ride** for a free ride, or start a workout from **Workouts** or a route from **Routes**.
 
@@ -30,7 +30,7 @@ You don't have a trainer? **Try the demo** on the home screen rides with a simul
 
 1. **Trainer status.** Shows which trainer is connected. Pick it to open [Devices](#devices).
 2. **Profile.** Your name, weight, FTP, units, language, sound and graphics. See [Profile](#profile).
-3. **Devices.** Connect your trainer, power meter, heart rate strap and controller.
+3. **Devices.** Connect your trainer, power meter, cadence sensor, heart rate strap and controller.
 4. **Rider.** The active rider's tile. Pick it to switch rider: see [Who's riding?](#whos-riding).
 5. **Ride.** Starts a free ride now.
 6. **Workouts.** The workout library, your own workouts and your favourites. The number is how many workouts there are.
@@ -48,12 +48,13 @@ The ride starts on your first pedal strokes. It pauses by itself when you stop p
 
 {{< shot "ride" "Riding a climb on the Chianti route" >}}
 16 16 284 45
-418 27 136 127
-560 27 304 50
-564 89 298 111
+406 27 144 127
+560 27 314 50
+560 89 314 88
 1092 16 172 45
 16 421 262 180
-976 370 288 231
+990 385 104 45
+990 446 262 146
 16 605 1248 99
 {{< /shot >}}
 
@@ -63,8 +64,9 @@ The ride starts on your first pedal strokes. It pauses by itself when you stop p
 4. **Climb.** How far it is to the top of the climb, how many metres are left to climb, and the climb's profile with where you are on it.
 5. **Camera, Settings, Help.** **Camera** switches the camera view. **Settings** pauses the ride and opens the sound and graphics settings. **?** lists the keyboard keys.
 6. **Lap card.** The lap time, your best time on this lap, the distance left, the route map with your position, and the gradient of the road.
-7. **Gear.** With virtual shifting on, your gear out of 24. Use **+** and **−**, your controller, or the arrow keys to shift.
-8. **Power chart.** Your power over the ride, against your FTP line.
+7. **ERG.** Off: the trainer follows the road. On: it holds a power you choose. See [ERG on a free ride](#erg-on-a-free-ride).
+8. **Gear.** With virtual shifting on, your gear out of 24. Use **+** and **−**, your controller, or the arrow keys to shift.
+9. **Power chart.** Your power over the ride, against your FTP line.
 
 On a route, a **sprint** against a rival can show up on the way.
 
@@ -80,11 +82,27 @@ On a route, a **sprint** against a rival can show up on the way.
 2. **Start pedalling to begin.** Nothing is recorded until your first pedal strokes.
 3. **Time of day.** **Morning**, **Golden hour** or **Night**. Pick it before you start: it hides when you pedal.
 
+### ERG on a free ride
+
+Turn on **ERG** to hold a steady power whatever the road does. It needs a trainer the app can control, and it's off at the start of every ride.
+
+{{< shot "ride-erg" "Holding 180 W with ERG on a climb" >}}
+386 27 183 127
+990 411 104 45
+990 472 262 122
+{{< /shot >}}
+
+1. **Power and target.** Your power, and the target the trainer holds.
+2. **ERG.** Turning it on starts at your average power over the last 30 seconds, or 60 % of your FTP if you've only just started, and eases in over a few seconds. Turning it off brings the road back.
+3. **Target.** Use **+** and **−**, your controller, or the arrow keys to change it 10 W at a time, from 50 to 1000 W.
+
+Gears do nothing while ERG is on. The trainer lets go when the ride pauses and when you leave it. Hills still slow your rider down: only the resistance is steady.
+
 ### Riding a workout
 
 {{< shot "ride-workout" "A Sweet Spot workout in progress" >}}
-413 27 150 127
-573 88 292 104
+386 27 183 127
+579 89 314 102
 990 333 100 36
 990 385 260 120
 990 513 184 45
@@ -115,6 +133,21 @@ During a ride, press the **?** button or the `?` key to see the keys:
 | `V` | Next camera view |
 | `?` | Show or hide the list of keys |
 | `Esc` | Close the list of keys |
+
+### Controller buttons
+
+With a Zwift controller connected, the list of keys shows its buttons too. They do the same as the keys:
+
+| Button | What it does |
+|---|---|
+| Shift buttons, **+** and **−**, up and down arrows, **Y** and **B** | Harder and easier |
+| **A** or the right arrow | Pause or resume the ride |
+| **Z** | Start a new lap |
+| Left arrow | Next camera view |
+
+- **Zwift Click** (the first one) only has **+** and **−**.
+- **Zwift Play** connects one half at a time. The left half has pause and camera, the right half has pause and lap.
+- **OpenBikeControl** controllers shift, pause, start laps and change the camera on the buttons you set up on the controller or in its app. The buttons of a smart bike that uses OpenBikeControl work too.
 
 ## Workouts
 
@@ -261,37 +294,61 @@ Rides stay on your device until you export them.
 {{< shot "devices" "The devices screen" >}}
 315 40 195 40
 870 108 116 28
-280 156 720 142
-280 310 720 56
-280 404 229 45
+280 156 720 296
+280 462 720 58
+280 557 229 45
+517 557 177 45
 1027 649 97 50
 {{< /shot >}}
 
 1. **Tabs.** **My devices** connects your devices. **Riding** has the trainer settings: see below.
 2. **Scan** looks for Bluetooth devices nearby. Wake your devices first by turning the pedals.
-3. **Device tiles.** One for your **trainer or power meter**, one for your **heart rate** strap, one for your **controller**. **Reconnect** connects the device you used last time. Pick a tile to choose another device.
+3. **Device tiles.** One each for your **trainer**, **power meter**, **speed / cadence** sensor, **heart rate** strap and **controller**. **Reconnect** connects the device you used last time. Pick a tile to choose another device.
 4. **Show all devices** lists every Bluetooth device, for devices that don't show up, for example on a Chromebook.
 5. **Use the simulated trainer** rides without a trainer: the arrow keys or **−** and **+** set your cadence.
-6. **Done** goes back.
+6. **Save Bluetooth log** saves a file about your devices, for when one misbehaves: see [Bluetooth log](#bluetooth-log).
+7. **Done** goes back.
 
 A device that doesn't show up may be asleep (turn the pedals or put on the strap) or connected to another app (close it).
+
+### Several sensors at once
+
+You can ride with a trainer, a power meter, a cadence sensor and a strap together. Each number comes from the most direct sensor:
+
+| Number | Comes from |
+|---|---|
+| Power | The power meter, or else the trainer |
+| Cadence | The cadence sensor, then the power meter, then the trainer |
+| Heart rate | The strap, or else the trainer |
+
+If a sensor goes quiet for 3 seconds, the next one takes over. In ERG, the trainer holds the target by its own measure, so a power meter can read a little above or below it.
+
+A power meter works without a smart trainer too: you shift on your bike and the app reads your power. A sensor that only measures speed connects but changes nothing, because your speed comes from your power.
+
+### Bluetooth log
+
+When a device drops out, sends nothing or doesn't react, connect it, wait for the problem to happen, then press **Save Bluetooth log** before you close the app: closing it erases the log. On Android the file goes to Downloads.
+
+The file holds what the app and your devices said to each other: connections, power, cadence, speed, commands and errors, plus the app version and your system. Heart rate, device addresses, personal device names, your profile and your routes are left out. The app sends nothing: you choose who gets the file.
 
 ### Riding tab
 
 {{< shot "devices-riding" "The Riding tab of the devices screen" >}}
-280 96 720 84
-280 192 720 74
-280 280 720 52
+280 96 720 87
+280 193 720 112
+280 315 720 156
+280 481 720 80
+280 570 720 52
 {{< /shot >}}
 
 1. **Grade difficulty.** How much of a road's gradient the trainer makes you feel on routes.
-2. **Trainer details.** Opens the trainer's settings; the line under it sums them up:
-   - **Calibrate** runs a spin-down so your trainer reads power right.
+2. **Virtual shifting**, for a Zwift Cog and other single-speed bikes: whenever ERG is off, the app holds one of 24 virtual gears. Shift with a controller, the arrow keys, or the gear buttons on the ride screen. It only shows with a smart trainer connected.
+3. **Chainring** and **Cog.** The gear your bike stays in on the trainer, in teeth, so virtual gears feel right. A Zwift Cog has 14.
+4. **Trainer details.** Opens the trainer's settings; the line under it sums them up:
+   - **Calibrate** runs a spin-down so your trainer reads power right. If the trainer doesn't answer, the app stops and tells you to try again. Older Tacx trainers are calibrated in the Tacx app instead.
    - **Trainer mass** is the rider and bike weight your trainer assumes, so climbs feel right for your real weight.
    - **Max grade**: steeper roads are capped at this grade.
-3. **Supported trainers** opens the list of trainers: see below.
-
-With a smart trainer connected, the tab also has **Virtual shifting**, for a Zwift Cog and other single-speed bikes: whenever ERG is off, the app holds one of 24 virtual gears. Shift with a controller, the arrow keys, or the gear buttons on the ride screen.
+5. **Supported trainers** opens the list of trainers: see below.
 
 ### Supported trainers
 
@@ -306,6 +363,8 @@ With a smart trainer connected, the tab also has **Virtual shifting**, for a Zwi
 3. **Trainers by brand.** Pick one to read its note.
 
 A trainer that isn't listed should work if it has Bluetooth FTMS.
+
+Older Tacx trainers without FTMS, such as the Vortex, Flow, Bushido, Genius, Neo, Neo 2 and NEO 2T, use Tacx's own Bluetooth protocol. ERG and simulation should work with them, but nobody has confirmed it yet.
 
 ## Profile
 

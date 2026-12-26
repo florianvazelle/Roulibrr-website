@@ -8,16 +8,16 @@
 - title: Workouts
   items:
     - "**22 workouts**, from Zone 2 to threshold and sweet spot"
-    - "**ERG mode** holds the target power for you"
+    - "**ERG mode** holds the target power for you, in workouts and free rides"
     - "A **workout editor** with steady, ramp and free ride blocks"
     - "**Import .zwo, .erg, .mrc and .fit** workouts"
     - "A workout chart **coloured by zone**, and favourites"
 - title: Devices
   items:
-    - "Smart trainers over **Bluetooth FTMS**, with ERG and simulation"
-    - "**Power meters** and **heart rate straps**"
-    - "**Virtual shifting** with 24 gears, and Zwift Click style controllers"
-    - "**33 supported trainers**, spin-down calibration, and a demo mode"
+    - "Smart trainers over **Bluetooth FTMS** or Tacx's own protocol, with ERG and simulation"
+    - "**Power meters**, **cadence sensors** and **heart rate straps**, together with your trainer"
+    - "**Virtual shifting** with 24 gears, and Zwift or OpenBikeControl controllers"
+    - "**38 supported trainers**, spin-down calibration, and a demo mode"
 - title: Your data
   items:
     - "Ride history and a **ride report** after every ride"

@@ -41,7 +41,7 @@ shot_workout-editor_alt: "Workout-Editor: Name, Gesamtzeit, Belastung und Intens
 shot_ride-report_title: "Fahrtbericht"
 shot_ride-report_alt: "Fahrtbericht: Distanz, Fahrzeit, Durchschnittsleistung und Trainingsbelastung, darunter das Leistungs- und Herzfrequenzdiagramm"
 shot_devices_title: "Geräte"
-shot_devices_alt: "Geräte: Kacheln für Trainer, Herzfrequenz und Controller mit Reconnect sowie der Scan-Schalter"
+shot_devices_alt: "Geräte: Kacheln für Trainer, Powermeter, Tempo / Trittfrequenz, Herzfrequenz und Controller mit Reconnect sowie der Scan-Schalter"
 shot_profile_title: "Profil"
 shot_profile_alt: "Profil: Name des Fahrers, Gewichte, FTP, Einheiten und Sprache"
 shot_route-editor_title: "Routeneditor"

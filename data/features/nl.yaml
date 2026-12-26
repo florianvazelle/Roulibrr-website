@@ -8,16 +8,16 @@
 - title: Trainingen
   items:
     - "**22 trainingen**, van zone 2 tot drempel en sweet spot"
-    - "**ERG-modus** houdt het doelvermogen voor je vast"
+    - "**ERG-modus** houdt het doelvermogen voor je vast, in trainingen en vrije ritten"
     - "Een **trainingseditor** met constante, oplopende en vrije blokken"
     - "**Importeer .zwo-, .erg-, .mrc- en .fit-trainingen**"
     - "Een trainingsgrafiek **gekleurd per zone**, en favorieten"
 - title: Apparaten
   items:
-    - "Slimme fietstrainers via **Bluetooth FTMS**, met ERG en simulatie"
-    - "**Vermogensmeters** en **hartslagbanden**"
-    - "**Virtueel schakelen** met 24 versnellingen, en controllers in Zwift Click-stijl"
-    - "**33 ondersteunde trainers**, spin-down-kalibratie en een demomodus"
+    - "Slimme fietstrainers via **Bluetooth FTMS** of het eigen protocol van Tacx, met ERG en simulatie"
+    - "**Vermogensmeters**, **cadanssensoren** en **hartslagbanden**, samen met je trainer"
+    - "**Virtueel schakelen** met 24 versnellingen, en controllers van Zwift of met OpenBikeControl"
+    - "**38 ondersteunde trainers**, spin-down-kalibratie en een demomodus"
 - title: Jouw gegevens
   items:
     - "Rittengeschiedenis en een **ritverslag** na elke rit"

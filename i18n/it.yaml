@@ -42,7 +42,7 @@ shot_workout-editor_alt: "Editor di allenamenti: il nome, il tempo totale, il ca
 shot_ride-report_title: "Resoconto dell'uscita"
 shot_ride-report_alt: "Resoconto dell'uscita: distanza, tempo in movimento, potenza media e carico di allenamento, poi il grafico di potenza e frequenza cardiaca"
 shot_devices_title: "Dispositivi"
-shot_devices_alt: "Dispositivi: riquadri del rullo, della frequenza cardiaca e del controller con Reconnect, e l'interruttore Scan"
+shot_devices_alt: "Dispositivi: riquadri del rullo, del misuratore di potenza, della velocità / cadenza, della frequenza cardiaca e del controller con Reconnect, e l'interruttore Scan"
 shot_profile_title: "Profilo"
 shot_profile_alt: "Profilo: il nome del ciclista, i pesi, l'FTP, le unità e la lingua"
 shot_route-editor_title: "Editor di percorsi"

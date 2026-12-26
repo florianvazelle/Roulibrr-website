@@ -8,16 +8,16 @@
 - title: Workouts
   items:
     - "**22 Workouts**, von Zone 2 bis Schwelle und Sweet Spot"
-    - "Der **ERG-Modus** hält die Zielleistung für dich"
+    - "Der **ERG-Modus** hält die Zielleistung für dich, im Workout und auf freier Fahrt"
     - "Ein **Workout-Editor** mit konstanten, Rampen- und Freifahrt-Blöcken"
     - "**Import von .zwo-, .erg-, .mrc- und .fit-Workouts**"
     - "Ein **nach Zonen eingefärbtes** Workout-Diagramm und Favoriten"
 - title: Geräte
   items:
-    - "Smart-Trainer über **Bluetooth FTMS**, mit ERG und Simulation"
-    - "**Leistungsmesser** und **Herzfrequenzgurte**"
-    - "**Virtuelles Schalten** mit 24 Gängen und Controller im Stil von Zwift Click"
-    - "**33 unterstützte Trainer**, Spin-down-Kalibrierung und ein Demo-Modus"
+    - "Smart-Trainer über **Bluetooth FTMS** oder das Tacx-eigene Protokoll, mit ERG und Simulation"
+    - "**Leistungsmesser**, **Trittfrequenzsensoren** und **Herzfrequenzgurte**, zusammen mit deinem Trainer"
+    - "**Virtuelles Schalten** mit 24 Gängen und Controller von Zwift oder mit OpenBikeControl"
+    - "**38 unterstützte Trainer**, Spin-down-Kalibrierung und ein Demo-Modus"
 - title: Deine Daten
   items:
     - "Fahrtenverlauf und ein **Fahrtbericht** nach jeder Fahrt"

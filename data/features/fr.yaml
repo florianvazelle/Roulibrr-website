@@ -8,16 +8,16 @@
 - title: Séances
   items:
     - "**22 séances**, de la zone 2 au seuil et au sweet spot"
-    - "Le **mode ERG** tient la puissance cible pour vous"
+    - "Le **mode ERG** tient la puissance cible pour vous, en séance comme en sortie libre"
     - "Un **éditeur de séances** avec des blocs constants, en rampe et libres"
     - "**Import de séances .zwo, .erg, .mrc et .fit**"
     - "Un graphique de séance **coloré par zone**, et des favoris"
 - title: Appareils
   items:
-    - "Home trainers connectés en **Bluetooth FTMS**, avec ERG et simulation"
-    - "**Capteurs de puissance** et **ceintures cardio**"
-    - "**Changement de vitesses virtuel** sur 24 rapports, et manettes type Zwift Click"
-    - "**33 home trainers pris en charge**, étalonnage spin-down et mode démo"
+    - "Home trainers connectés en **Bluetooth FTMS** ou avec le protocole de Tacx, avec ERG et simulation"
+    - "**Capteurs de puissance**, **capteurs de cadence** et **ceintures cardio**, en plus de votre home trainer"
+    - "**Changement de vitesses virtuel** sur 24 rapports, et manettes Zwift ou OpenBikeControl"
+    - "**38 home trainers pris en charge**, étalonnage spin-down et mode démo"
 - title: Vos données
   items:
     - "Historique et **bilan après chaque sortie**"
